@@ -12,7 +12,7 @@
       --bg-base: #f5effb;
       --gingham-1: rgba(167, 139, 250, 0.22);
       --gingham-2: rgba(196, 181, 253, 0.24);
-      --card-bg: rgba(255, 255, 255, 0.84);
+      --card-bg: rgba(255, 255, 255, 0.85);
       --card-border: rgba(139, 92, 246, 0.22);
       --text-main: #2e1065;
       --text-soft: #5b21b6;
@@ -40,7 +40,6 @@
       background-size: 44px 44px;
     }
 
-    /* Bintang animasi */
     .stars {
       position: fixed;
       inset: 0;
@@ -52,7 +51,6 @@
     .star {
       position: absolute;
       color: rgba(124, 58, 237, 0.45);
-      font-size: 14px;
       animation: twinkle 3.2s ease-in-out infinite;
     }
 
@@ -61,7 +59,6 @@
       50% { opacity: 0.9; transform: scale(1.15) rotate(12deg); }
     }
 
-    /* Kontainer slide */
     .slider {
       position: relative;
       z-index: 1;
@@ -131,7 +128,6 @@
       margin-bottom: 20px;
     }
 
-    /* Foto utama Slide 2 */
     .main-photo {
       width: 100%;
       aspect-ratio: 4 / 5;
@@ -150,7 +146,6 @@
       color: var(--text-soft);
     }
 
-    /* Galeri Slide 3 & 4 */
     .gallery-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -172,12 +167,10 @@
       display: block;
     }
 
-    /* Tombol & Pesan Rahasia Slide 5 */
     .secret-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       padding: 12px 22px;
       border-radius: 999px;
       border: none;
@@ -200,7 +193,7 @@
       margin-top: 18px;
       padding: 18px;
       border-radius: 18px;
-      background: rgba(245, 243, 255, 0.95);
+      background: rgba(245, 243, 255, 0.96);
       border: 1px dashed rgba(124, 58, 237, 0.45);
       font-size: 14.5px;
       line-height: 1.75;
@@ -214,7 +207,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Navigasi bawah */
     .nav-bar {
       position: fixed;
       bottom: 20px;
@@ -281,10 +273,8 @@
   </style>
 </head>
 <body>
-  <!-- Latar bintang -->
   <div class="stars" id="stars" aria-hidden="true"></div>
 
-  <!-- Konten 5 Slide -->
   <main class="slider" id="slider">
     <!-- Slide 1 -->
     <section class="slide">
@@ -357,18 +347,15 @@
     </section>
   </main>
 
-  <!-- Navigasi slide -->
   <nav class="nav-bar" aria-label="Navigasi slide">
     <button class="nav-btn" id="prevBtn" type="button" aria-label="Slide sebelumnya">‹</button>
     <div class="dots" id="dots"></div>
     <button class="nav-btn" id="nextBtn" type="button" aria-label="Slide berikutnya">›</button>
   </nav>
 
-  <!-- Audio backsound (tanpa tombol play/stop, autoplay + fallback sentuhan pertama) -->
-  <audio id="bgm" src="lagu.mp3" loop preload="auto" autoplay muted></audio>
+  <audio id="bgm" src="lagu.mp3" loop preload="auto"></audio>
 
   <script>
-    // Bintang animasi acak
     const starsContainer = document.getElementById('stars');
     const starSymbols = ['✦', '✧', '·', '⋆'];
     for (let i = 0; i < 24; i++) {
@@ -382,7 +369,36 @@
       starsContainer.appendChild(s);
     }
 
-    // Navigasi slider
+    const bgm = document.getElementById('bgm');
+    let audioUnlocked = false;
+
+    async function playBgm() {
+      try {
+        bgm.muted = false;
+        bgm.volume = 1;
+        await bgm.play();
+        audioUnlocked = true;
+      } catch (_) {
+        try {
+          bgm.load();
+          await bgm.play();
+          audioUnlocked = true;
+        } catch (err) {
+          console.warn('Audio belum bisa diputar:', err);
+        }
+      }
+    }
+
+    window.addEventListener('load', () => {
+      bgm.play().catch(() => {});
+    });
+
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((ev) => {
+      document.addEventListener(ev, () => {
+        if (!audioUnlocked || bgm.paused) playBgm();
+      }, { passive: true });
+    });
+
     const slider = document.getElementById('slider');
     const slides = document.querySelectorAll('.slide');
     const prevBtn = document.getElementById('prevBtn');
@@ -395,7 +411,10 @@
       dot.type = 'button';
       dot.className = 'dot' + (idx === 0 ? ' active' : '');
       dot.setAttribute('aria-label', `Ke slide ${idx + 1}`);
-      dot.addEventListener('click', () => goTo(idx));
+      dot.addEventListener('click', () => {
+        playBgm();
+        goTo(idx);
+      });
       dotsContainer.appendChild(dot);
     });
 
@@ -409,14 +428,22 @@
       dots.forEach((d, i) => d.classList.toggle('active', i === current));
     }
 
-    prevBtn.addEventListener('click', () => goTo(current - 1));
-    nextBtn.addEventListener('click', () => goTo(current + 1));
+    prevBtn.addEventListener('click', () => {
+      playBgm();
+      goTo(current - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      playBgm();
+      goTo(current + 1);
+    });
+
     goTo(0);
 
-    // Buka/tutup pesan rahasia
     const secretBtn = document.getElementById('secretBtn');
     const secretBox = document.getElementById('secretBox');
     secretBtn.addEventListener('click', () => {
+      playBgm();
       const isHidden = secretBox.hasAttribute('hidden');
       if (isHidden) {
         secretBox.removeAttribute('hidden');
@@ -425,22 +452,6 @@
         secretBox.setAttribute('hidden', '');
         secretBtn.textContent = 'Buka Pesan Rahasia';
       }
-    });
-
-    // Audio autoplay + auto-unmute pada interaksi pertama
-    const bgm = document.getElementById('bgm');
-
-    function startAudio() {
-      bgm.muted = false;
-      bgm.play().catch(() => {});
-    }
-
-    window.addEventListener('load', () => {
-      bgm.play().catch(() => {});
-    });
-
-    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((ev) => {
-      document.addEventListener(ev, startAudio, { once: true, passive: true });
     });
   </script>
 </body>
