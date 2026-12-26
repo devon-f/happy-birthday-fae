@@ -12,7 +12,7 @@
       --bg-base: #f5effb;
       --gingham-1: rgba(167, 139, 250, 0.22);
       --gingham-2: rgba(196, 181, 253, 0.24);
-      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-bg: rgba(255, 255, 255, 0.88);
       --card-border: rgba(139, 92, 246, 0.22);
       --text-main: #2e1065;
       --text-soft: #5b21b6;
@@ -85,11 +85,23 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--card-border);
       border-radius: 28px;
-      padding: 32px 24px;
+      padding: 28px 22px;
       box-shadow: var(--shadow);
       text-align: center;
-      max-height: 78dvh;
+      max-height: 80dvh;
       overflow-y: auto;
+    }
+
+    /* Kotak putih lebih besar khusus Slide 1 */
+    .card-hero {
+      max-width: 470px;
+      min-height: 58dvh;
+      padding: 56px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
     }
 
     .badge {
@@ -102,68 +114,67 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+    }
+
+    .card-hero .badge {
+      margin-bottom: 0;
     }
 
     h1, h2 {
       font-family: "Playfair Display", serif;
       color: var(--text-main);
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     h1 {
-      font-size: clamp(2rem, 7vw, 2.75rem);
+      font-size: clamp(2.1rem, 7.5vw, 2.9rem);
       font-weight: 700;
     }
 
     h2 {
-      font-size: clamp(1.5rem, 5vw, 1.9rem);
+      font-size: clamp(1.35rem, 4.8vw, 1.75rem);
       margin-bottom: 16px;
     }
 
     .text-body {
-      font-size: 15px;
-      line-height: 1.7;
+      font-size: 14.5px;
+      line-height: 1.72;
       color: #4c1d95;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .main-photo {
       width: 100%;
+      max-width: 280px;
       aspect-ratio: 4 / 5;
       object-fit: cover;
       border-radius: 20px;
       border: 3px solid #fff;
       box-shadow: 0 10px 25px rgba(76, 29, 149, 0.15);
-      margin-bottom: 14px;
+      margin: 0 auto 16px;
       display: block;
     }
 
-    .caption {
-      font-family: "Playfair Display", serif;
-      font-style: italic;
-      font-size: 17px;
-      color: var(--text-soft);
-    }
-
+    /* Grid 2x2 untuk 4 foto di Slide 3 */
     .gallery-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
     .moment-card {
       background: #fff;
-      padding: 6px;
-      border-radius: 16px;
+      padding: 5px;
+      border-radius: 14px;
       box-shadow: 0 8px 18px rgba(76, 29, 149, 0.1);
     }
 
     .moment-photo {
       width: 100%;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
-      border-radius: 11px;
+      border-radius: 10px;
       display: block;
     }
 
@@ -195,11 +206,15 @@
       border-radius: 18px;
       background: rgba(245, 243, 255, 0.96);
       border: 1px dashed rgba(124, 58, 237, 0.45);
-      font-size: 14.5px;
+      font-size: 14.2px;
       line-height: 1.75;
       color: #3b0764;
       text-align: left;
       animation: fadeIn 0.45s ease;
+    }
+
+    .secret-box p + p {
+      margin-top: 10px;
     }
 
     @keyframes fadeIn {
@@ -278,9 +293,9 @@
   <main class="slider" id="slider">
     <!-- Slide 1 -->
     <section class="slide">
-      <div class="card">
+      <div class="card card-hero">
         <div class="badge">17th Birthday</div>
-        <h1>Untuk Faerina</h1>
+        <h1>For Faerina</h1>
       </div>
     </section>
 
@@ -288,15 +303,19 @@
     <section class="slide">
       <div class="card">
         <img src="foto-utama.jpg" alt="Foto utama Faerina" class="main-photo" />
-        <p class="caption">For my favorite person</p>
+        <p class="text-body">
+          Happy Birthday Faee, semoga panjang umur, sehat selalu, dan semakin
+          bertumbuh dalam Iman kepada Tuhan Yesus yaa. Semoga kedepannya
+          harapan, cita cita, dan keinginan Fae dapat menjadi kenyataan dan
+          dapat dikabulkan Aminn
+        </p>
       </div>
     </section>
 
     <!-- Slide 3 -->
     <section class="slide">
       <div class="card">
-        <div class="badge">Moments</div>
-        <h2>Little Memories</h2>
+        <h2>For my favorite person</h2>
         <div class="gallery-grid">
           <div class="moment-card">
             <img src="momen-1.jpg" alt="Momen 1" class="moment-photo" />
@@ -304,16 +323,6 @@
           <div class="moment-card">
             <img src="momen-2.jpg" alt="Momen 2" class="moment-photo" />
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 4 -->
-    <section class="slide">
-      <div class="card">
-        <div class="badge">Moments</div>
-        <h2>More Chapters</h2>
-        <div class="gallery-grid">
           <div class="moment-card">
             <img src="momen-3.jpg" alt="Momen 3" class="moment-photo" />
           </div>
@@ -324,23 +333,26 @@
       </div>
     </section>
 
-    <!-- Slide 5 -->
+    <!-- Slide 4 -->
     <section class="slide">
       <div class="card">
         <div class="badge">2026</div>
-        <h2>One Last Note</h2>
         <p class="text-body">
-          Sebelum tutup tahun, ada satu hal kecil yang ingin kusampaikan buat Fae.
+          sebelum akhir tahun, aku mau ngomong sesuatu😁
         </p>
         <button id="secretBtn" class="secret-btn" type="button">
           Buka Pesan Rahasia
         </button>
         <div id="secretBox" class="secret-box" hidden>
           <p>
-            Semoga Fae selalu diberi hal-hal yang baik ke depannya, ketenangan
-            diri, dan langkah yang ringan. Maaf ya kalau di 2026 ada hal-hal
-            yang bikin Fae capek atau kurang nyaman. Ke mana pun langkah Fae
-            setelah ini, aku tetap dukung yang terbaik buat Fae.
+            Semoga Fae selalu diberi hal-hal yang baik ke depannya, kepercayaan
+            diri, dan langkah yang ringan. Maaf ya kalau di 2026 ada banyak
+            hal-hal yang aku bikin Fae kurang nyaman atau kesal. Ke mana pun
+            langkah Fae setelah ini, aku tetap dukung yang terbaik buat Fae.
+          </p>
+          <p>
+            And I’m sorry if I’m not really able to treat you the way you’d
+            like. But if you want, I will try
           </p>
         </div>
       </div>
